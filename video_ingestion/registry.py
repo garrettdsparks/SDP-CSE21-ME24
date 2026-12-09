@@ -5,7 +5,11 @@ from .adapters import BaseAdapter, ImageClassifierAdapter, YOLODetectorAdapter
 
 def load_active_models(models_dir: Path = Path("models")) -> list[BaseAdapter]:
   config_path = models_dir / "models.json"
-  config = {"models": [], "auto_discover_unlisted_yolo": True, "default_yolo_conf": 0.50}
+  config = {
+      "models": [],
+      "auto_discover_unlisted_yolo": True,
+      "default_yolo_conf": 0.50,
+  }
   if config_path.exists():
     config.update(json.loads(config_path.read_text()))
 
@@ -31,6 +35,7 @@ def load_active_models(models_dir: Path = Path("models")) -> list[BaseAdapter]:
               name=spec["name"],
               pt_path=pt_path,
               conf_thresh=spec.get("conf_thresh", 0.50),
+              ignore_labels=spec.get("ignore_labels", []),
           )
       )
     elif kind == "classifier":

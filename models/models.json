@@ -11,8 +11,40 @@
       "num_classes": 1,
       "conf_thresh": 0.85,
       "multicrop": true
+    },
+    {
+      "enabled": true,
+      "name": "boiler_detector",
+      "pt_file": "boiler_best.pt",
+      "kind": "yolo",
+      "conf_thresh": 0.50,
+      "ignore_labels": []
+    },
+    {
+      "enabled": true,
+      "name": "boiler_part_detector",
+      "pt_file": "parts_best.pt",
+      "kind": "yolo",
+      "conf_thresh": 0.45,
+      "ignore_labels": []
+    },
+    {
+      "enabled": true,
+      "name": "fire_extinguisher_locator",
+      "pt_file": "extinguisher_best.pt",
+      "kind": "yolo",
+      "conf_thresh": 0.50,
+      "ignore_labels": []
+    },
+    {
+      "enabled": true,
+      "name": "daisy_chain_detector",
+      "pt_file": "daisy_best.pt",
+      "kind": "yolo",
+      "conf_thresh": 0.50,
+      "ignore_labels": ["null"]
     }
   ],
-  "auto_discover_unlisted_yolo": true,
+  "auto_discover_unlisted_yolo": false,
   "default_yolo_conf": 0.50
 }
