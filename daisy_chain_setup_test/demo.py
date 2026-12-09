@@ -2,7 +2,7 @@ from pathlib import Path
 from ultralytics import YOLO
 
 # Load your trained weights
-model = YOLO("best.pt")
+model = YOLO("../models/daisy_best.pt")
 
 # Run inference on a folder of unseen test images
 results = model.predict(
