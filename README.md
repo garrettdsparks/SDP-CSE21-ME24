@@ -1,7 +1,7 @@
 # SDP-CSE21-ME24
 # Here is our senior design project
 
-**Google Drive:** https://drive.google.com/drive/folders/1XtAQRWgPB5L5HTKfFptaWK3nfPt_br7i?usp=drive_link
+**Google Drive:** [https://drive.google.com/drive/folders/1XtAQRWgPB5L5HTKfFptaWK3nfPt_br7i?usp=drive_link](https://drive.google.com/drive/u/0/folders/1s7KUyd1pFQf3B2eKBJkMHXYjlbomaW8n)
 
 **Architecture:**
 - Raw images stored in Google Drive (SDP_Practice/boiler_images, for reference only) and annotated in Roboflow
