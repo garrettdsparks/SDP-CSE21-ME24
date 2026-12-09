@@ -41,14 +41,22 @@ class BaseAdapter:
 
 
 class YOLODetectorAdapter(BaseAdapter):
+  """For Ultralytics YOLO .pt detectors (boiler, boiler parts, fire extinguisher, daisy chain)."""
 
-  def __init__(self, name: str, pt_path: Path, conf_thresh: float = 0.50):
+  def __init__(
+      self,
+      name: str,
+      pt_path: Path,
+      conf_thresh: float = 0.50,
+      ignore_labels: list[str] | None = None,
+  ):
     super().__init__(name, conf_thresh)
     if YOLO is None:
       raise ImportError("Run `pip install ultralytics` to load YOLO .pt files.")
     self.device = get_device()
     self.model = YOLO(str(pt_path))
     self.yolo_dev = "mps" if self.device.type == "mps" else self.device.type
+    self.ignore_labels = set(ignore_labels or [])
 
   def predict(
       self, frame_bgr: np.ndarray, pil_img: Image.Image
@@ -61,15 +69,18 @@ class YOLODetectorAdapter(BaseAdapter):
 
     detections = []
     for box, cls_id, conf in zip(
-        res.boxes.xyxy.cpu().tolist(),
-        res.boxes.cls.cpu().tolist(),
-        res.boxes.conf.cpu().tolist(),
+        result.boxes.xyxy.cpu().tolist(),
+        result.boxes.cls.cpu().tolist(),
+        result.boxes.conf.cpu().tolist(),
     ):
+      label = result.names[int(cls_id)]
+      if label in self.ignore_labels:
+        continue
       x1, y1, x2, y2 = map(int, box)
       detections.append(
           Detection(
               model_name=self.name,
-              label=result.names[int(cls_id)],
+              label=label,
               conf=float(conf),
               box=(x1, y1, x2, y2),
           )
@@ -78,6 +89,7 @@ class YOLODetectorAdapter(BaseAdapter):
 
 
 class ImageClassifierAdapter(BaseAdapter):
+  """For non-YOLO classifiers (timm, torchvision, or TorchScript .pt weights)."""
 
   def __init__(
       self,
