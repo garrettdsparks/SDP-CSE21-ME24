@@ -1,0 +1,44 @@
+# Data and images (anywhere in code/)
+**/data/
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.bmp
+
+# Model weights
+#**/models/
+#*.pt
+#*.pth
+#*.onnx
+
+# Python & Jupyter artifacts
+.ipynb_checkpoints/
+**/__pycache__/
+*.pyc
+
+# OS metadata (Mac & Windows)
+.DS_Store
+Thumbs.db
+
+# Video files
+/videos/
+
+# Survey tool generated outputs
+outputs/
+*.pdf
+survey_findings.json
+
+# Additional video formats anywhere in repo
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.m4v
+
+# Teammate virtual environments & IDE configs
+.venv/
+venv/
+env/
+.vscode/
+.idea/

@@ -1,0 +1,18 @@
+{
+  "models": [
+    {
+      "enabled": true,
+      "name": "pressure_gauge_classifier",
+      "pt_file": "best_gauge_model.pt",
+      "kind": "classifier",
+      "label_name": "Pressure Gauge",
+      "framework": "timm",
+      "arch": "efficientnet_b0",
+      "num_classes": 1,
+      "conf_thresh": 0.85,
+      "multicrop": true
+    }
+  ],
+  "auto_discover_unlisted_yolo": true,
+  "default_yolo_conf": 0.50
+}
