@@ -7,10 +7,10 @@
 *.bmp
 
 # Model weights
-**/models/
-*.pt
-*.pth
-*.onnx
+#**/models/
+#*.pt
+#*.pth
+#*.onnx
 
 # Python & Jupyter artifacts
 .ipynb_checkpoints/
@@ -20,3 +20,6 @@
 # OS metadata (Mac & Windows)
 .DS_Store
 Thumbs.db
+
+# Video files
+/videos/
